@@ -17,15 +17,15 @@
         <div class="grid grid-cols-3 gap-4 my-8 ">
             <div class="bg-white p-4">
                 <p>Total</p>
-                <p class="font-bold text-2xl">0</p>
+                <p id="totalCount" class="font-bold text-2xl">0</p>
             </div>
             <div class="bg-white p-4">
                 <p>Interview</p>
-                <p class="font-bold text-2xl text-emerald-400">0</p>
+                <p id="interviewCount" class="font-bold text-2xl text-emerald-400">0</p>
             </div>
             <div class="bg-white p-4">
                 <p>Rejected</p>
-                <p class="font-bold text-2xl text-orange-400">0</p>
+                <p id="rejectedCount" class="font-bold text-2xl text-orange-400">0</p>
             </div>
         </div>
 
@@ -36,15 +36,20 @@
             <p class="text-lg font-semibold">0 jobs</p>
         </div>
         <div class="py-6 ">
-            <button onclick="clickBtn('all')" class="w-24 p-2 bg-blue-400 rounded-xl">All</button>
-            <button onclick="clickBtn('interview')" class="w-24 p-2 bg-blue-400 rounded-xl">Interview</button>
-            <button onclick="clickBtn('rejected')" class="w-24 p-2 bg-blue-400 rounded-xl">Rejected</button>
+            <button id="tab_all" onclick="switchTab('all')"
+                class="w-24 p-2 bg-blue-400 text-white  rounded-xl">All</button>
+            <button id="tab_interview" onclick="switchTab('interview')"
+                class="w-24 p-2 bg-white rounded-xl">Interview</button>
+            <button id="tab_rejected" onclick="switchTab('rejected')"
+                class="w-24 p-2 bg-white rounded-xl">Rejected</button>
         </div>
-        <section class="">
-            <div class="w-full p-4 bg-white rounded-lg ">
+
+        <div id="jobs-container">
+             <section id="cards-container" class="space-y-5">
+            <div class="job-card w-full p-4 bg-white rounded-lg">
                 <div class="flex justify-between">
                     <h3 class="text-xl font-semibold">Mobile First Corp</h3>
-                    <p><i class="fa-regular fa-trash-can"></i></p>
+                    <p><i class="fa-regular fa-trash-can delete"></i></p>
                 </div>
 
                 <p class="py-3 font-medium text-base text-slate-500">React Native Developer</p>
@@ -53,18 +58,18 @@
                     Full-time
                     •
                     $130,000 - $175,000</p>
-                <button class="btn py-3">NOT APPLIED</button>
+                <button class="btn py-3 status">NOT APPLIED</button>
                 <p>Build cross-platform mobile applications using React Native. Work on products used by millions of
                     users worldwide.</p>
                 <div class="pt-3">
-                    <button class="btn btn-outline btn-success">Interview</button>
-                    <button class="btn btn-outline btn-warning">Rejected</button>
+                    <button class="btn btn-outline btn-success interview">Interview</button>
+                    <button class="btn btn-outline btn-warning rejected">Rejected</button>
                 </div>
             </div>
-            <div class="w-full p-4 bg-white rounded-lg my-5">
+            <div class=" job-card w-full p-4 bg-white rounded-lg">
                 <div class="flex justify-between">
                     <h3 class="text-xl font-semibold">WebFlow Agency</h3>
-                    <p><i class="fa-regular fa-trash-can"></i></p>
+                    <p><i class="fa-regular fa-trash-can delete"></i></p>
                 </div>
 
                 <p class="py-3 font-medium text-base text-slate-500">Web Designer & Developer</p>
@@ -73,18 +78,18 @@
                     Part-time
                     •
                     $80,000 - $120,000</p>
-                <button class="btn py-3">NOT APPLIED</button>
+                <button class="btn py-3 status">NOT APPLIED</button>
                 <p>Create stunning web experiences for high-profile clients. Must have portfolio and experience with
                     modern web design trends.</p>
                 <div class="pt-3">
-                    <button class="btn btn-outline btn-success">Interview</button>
-                    <button class="btn btn-outline btn-warning">Rejected</button>
+                    <button class="btn btn-outline btn-success interview">Interview</button>
+                    <button class="btn btn-outline btn-warning rejected">Rejected</button>
                 </div>
             </div>
-            <div class="w-full p-4 bg-white rounded-lg">
+            <div class="job-card w-full p-4 bg-white rounded-lg">
                 <div class="flex justify-between">
                     <h3 class="text-xl font-semibold">DataViz Solutions</h3>
-                    <p><i class="fa-regular fa-trash-can"></i></p>
+                    <p><i class="fa-regular fa-trash-can delete"></i></p>
                 </div>
 
                 <p class="py-3 font-medium text-base text-slate-500">Data Visualization Specialist</p>
@@ -93,19 +98,19 @@
                     Full-time
                     •
                     $125,000 - $165,000</p>
-                <button class="btn py-3">NOT APPLIED</button>
+                <button class="btn py-3 status">NOT APPLIED</button>
                 <p>Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong
                     analytical thinking.
                 </p>
                 <div class="pt-3">
-                    <button class="btn btn-outline btn-success">Interview</button>
-                    <button class="btn btn-outline btn-warning">Rejected</button>
+                    <button class="btn btn-outline btn-success interview">Interview</button>
+                    <button class="btn btn-outline btn-warning rejected">Rejected</button>
                 </div>
             </div>
-            <div class="w-full p-4 bg-white rounded-lg my-5">
+            <div class="job-card w-full p-4 bg-white rounded-lg">
                 <div class="flex justify-between">
                     <h3 class="text-xl font-semibold">CloudFirst Inc</h3>
-                    <p><i class="fa-regular fa-trash-can"></i></p>
+                    <p><i class="fa-regular fa-trash-can delete"></i></p>
                 </div>
 
                 <p class="py-3 font-medium text-base text-slate-500">Backend Developer</p>
@@ -114,18 +119,18 @@
                     Full-time
                     •
                     $140,000 - $190,000</p>
-                <button class="btn py-3">NOT APPLIED</button>
+                <button class="btn py-3 status">NOT APPLIED</button>
                 <p>Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices
                     and cloud infrastructure.</p>
                 <div class="pt-3">
-                    <button class="btn btn-outline btn-success">Interview</button>
-                    <button class="btn btn-outline btn-warning">Rejected</button>
+                    <button class="btn btn-outline btn-success interview">Interview</button>
+                    <button class="btn btn-outline btn-warning rejected">Rejected</button>
                 </div>
             </div>
-            <div class="w-full p-4 bg-white rounded-lg">
+            <div class=" job-card w-full p-4 bg-white rounded-lg">
                 <div class="flex justify-between">
                     <h3 class="text-xl font-semibold">Innovation Labs</h3>
-                    <p><i class="fa-regular fa-trash-can"></i></p>
+                    <p><i class="fa-regular fa-trash-can delete"></i></p>
                 </div>
 
                 <p class="py-3 font-medium text-base text-slate-500">UI/UX Engineer</p>
@@ -134,18 +139,18 @@
                     Full-time
                     •
                     $110,000 - $150,000</p>
-                <button class="btn py-3">NOT APPLIED</button>
+                <button class="btn py-3 status">NOT APPLIED</button>
                 <p>Create beautiful and functional user interfaces for our suite of products. Strong design skills and
                     frontend development expertise required.</p>
                 <div class="pt-3">
-                    <button class="btn btn-outline btn-success">Interview</button>
-                    <button class="btn btn-outline btn-warning">Rejected</button>
+                    <button class="btn btn-outline btn-success interview">Interview</button>
+                    <button class="btn btn-outline btn-warning rejected">Rejected</button>
                 </div>
             </div>
-            <div class="w-full p-4 bg-white rounded-lg my-5">
+            <div class="job-card w-full p-4 bg-white rounded-lg">
                 <div class="flex justify-between">
                     <h3 class="text-xl font-semibold">MegaCorp Solutions</h3>
-                    <p><i class="fa-regular fa-trash-can"></i></p>
+                    <p><i class="fa-regular fa-trash-can delete"></i></p>
                 </div>
 
                 <p class="py-3 font-medium text-base text-slate-500">JavaScript Developer</p>
@@ -154,18 +159,18 @@
                     Full-time
                     •
                     $130,000 - $170,00</p>
-                <button class="btn py-3">NOT APPLIED</button>
+                <button class="btn py-3 status">NOT APPLIED</button>
                 <p>Build enterprise applications with JavaScript and modern frameworks. We offer competitive
                     compensation, health insurance, and professional development opportunities.</p>
                 <div class="pt-3">
-                    <button class="btn btn-outline btn-success">Interview</button>
-                    <button class="btn btn-outline btn-warning">Rejected</button>
+                    <button class="btn btn-outline btn-success interview">Interview</button>
+                    <button class="btn btn-outline btn-warning rejected">Rejected</button>
                 </div>
             </div>
-            <div class="w-full p-4 bg-white rounded-lg">
+            <div class="job-card w-full p-4 bg-white rounded-lg">
                 <div class="flex justify-between">
                     <h3 class="text-xl font-semibold">StartupXYZ</h3>
-                    <p><i class="fa-regular fa-trash-can"></i></p>
+                    <p><i class="fa-regular fa-trash-can delete"></i></p>
                 </div>
 
                 <p class="py-3 font-medium text-base text-slate-500">Full Stack Engineer</p>
@@ -174,18 +179,18 @@
                     Full-time
                     •
                     $120,000 - $160,000</p>
-                <button class="btn py-3">NOT APPLIED</button>
+                <button class="btn py-3 status">NOT APPLIED</button>
                 <p>Join our fast-growing startup and work on our core platform. Experience with Node.js and React
                     required. Great benefits and equity package included.</p>
                 <div class="pt-3">
-                    <button class="btn btn-outline btn-success">Interview</button>
-                    <button class="btn btn-outline btn-warning">Rejected</button>
+                    <button class="btn btn-outline btn-success interview">Interview</button>
+                    <button class="btn btn-outline btn-warning rejected">Rejected</button>
                 </div>
             </div>
-            <div class="w-full p-4 bg-white rounded-lg my-5">
+            <div class="job-card w-full p-4 bg-white rounded-lg">
                 <div class="flex justify-between">
                     <h3 class="text-xl font-semibold">TechCorp Industries</h3>
-                    <p><i class="fa-regular fa-trash-can"></i></p>
+                    <p><i class="fa-regular fa-trash-can delete"></i></p>
                 </div>
 
                 <p class="py-3 font-medium text-base text-slate-500">Senior Frontend Developer</p>
@@ -194,12 +199,28 @@
                     Full-time
                     •
                     $130,000 - $175,000</p>
-                <button class="btn py-3">NOT APPLIED</button>
+                <button class="btn py-3 status w-sm">NOT APPLIED</button>
                 <p>We are looking for an experienced Frontend Developer to build scalable web applications using React
                     and TypeScript. You will work with a talented team on cutting-edge projects.</p>
                 <div class="pt-3">
-                    <button class="btn btn-outline btn-success">Interview</button>
-                    <button class="btn btn-outline btn-warning">Rejected</button>
+                    <button class="btn btn-outline btn-success interview">Interview</button>
+                    <button class="btn btn-outline btn-warning rejected">Rejected</button>
+                </div>
+            </div>
+        </section>
+        <section class="hidden space-y-5" id="interview-container">Interview Section</section>
+        <section class="hidden space-y-5" id="reject-container">Reject Section</section>
+        </div>
+       
+        <!-- empty state -->
+        <section>
+            <div id="empty-state" class="hidden w-full mt-5 py-12 bg-white rounded-lg grid place-items-center text-center">
+                <div>
+                    <img src="./jobs.png" alt="" class="mx-auto mb-4 w-32">
+                    <h1 class="text-3xl font-bold mb-2">No jobs available</h1>
+                    <p class="text-base font-medium text-slate-500">
+                        Check back soon for new job opportunity
+                    </p>
                 </div>
             </div>
         </section>
