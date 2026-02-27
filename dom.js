@@ -2,9 +2,6 @@
 let currentTab = "all";
 
 
-// let interviewList =[];
-// let rejectedList =[];
-
 let total = document.getElementById('totalCount');
 let interview = document.getElementById('interviewCount');
 let rejected = document.getElementById('rejectedCount');
